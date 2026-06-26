@@ -21,6 +21,7 @@ import { ConquistasPage } from '@/pages/ConquistasPage';
 import { RankingsPage } from '@/pages/RankingsPage';
 import { NavBar } from '@/components/NavBar';
 import { BottomPlayer } from '@/components/BottomPlayer';
+import { AuthProvider } from '@/context/AuthContext';
 
 const queryClient = new QueryClient();
 
@@ -49,18 +50,20 @@ function Router() {
 function App() {
   return (
     <ThemeProvider>
-      <PlayerProvider>
-        <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-              <NavBar />
-              <Router />
-              <BottomPlayer />
-            </WouterRouter>
-            <Toaster />
-          </TooltipProvider>
-        </QueryClientProvider>
-      </PlayerProvider>
+      <AuthProvider>
+        <PlayerProvider>
+          <QueryClientProvider client={queryClient}>
+            <TooltipProvider>
+              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+                <NavBar />
+                <Router />
+                <BottomPlayer />
+              </WouterRouter>
+              <Toaster />
+            </TooltipProvider>
+          </QueryClientProvider>
+        </PlayerProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

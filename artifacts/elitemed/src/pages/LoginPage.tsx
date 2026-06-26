@@ -1,24 +1,50 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Activity, Stethoscope, Mail, Lock } from 'lucide-react';
+import { Activity, Stethoscope, Mail, Lock, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { FcGoogle } from 'react-icons/fc';
 import { GlassCard } from '@/components/GlassCard';
+import { signInWithEmail, signInWithGoogle } from '@/lib/auth';
 
 export function LoginPage() {
   const [, setLocation] = useLocation();
-  const [email, setEmail] = useState('');
+  const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading]         = useState(false);
+  const [isGoogleLoading, setGoogleLoading] = useState(false);
+  const [error, setError]   = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setError(null);
     setIsLoading(true);
-    // Mock login
-    setTimeout(() => {
+
+    const { error: authError } = await signInWithEmail(email, password);
+
+    if (authError) {
+      setError(
+        authError.message === 'Invalid login credentials'
+          ? 'E-mail ou senha incorretos.'
+          : authError.message === 'Email not confirmed'
+          ? 'Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada.'
+          : authError.message
+      );
       setIsLoading(false);
-      setLocation('/dashboard');
-    }, 1000);
-  };
+      return;
+    }
+
+    setLocation('/dashboard');
+  }
+
+  async function handleGoogle() {
+    setError(null);
+    setGoogleLoading(true);
+    const { error: authError } = await signInWithGoogle();
+    if (authError) {
+      setError(authError.message);
+      setGoogleLoading(false);
+    }
+    // Se não houver erro, o Supabase redireciona automaticamente para Google
+  }
 
   return (
     <div className="min-h-[100dvh] flex flex-col items-center justify-center px-4 pt-16 pb-12 relative overflow-hidden">
@@ -41,6 +67,13 @@ export function LoginPage() {
             Formando médicos de elite
           </p>
         </div>
+
+        {error && (
+          <div className="flex items-start gap-2 mb-5 p-3 rounded-xl bg-red-500/10 border border-red-400/20 text-red-400 text-sm font-medium">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>{error}</span>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-1 relative">
@@ -98,7 +131,7 @@ export function LoginPage() {
 
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || isGoogleLoading}
             className="w-full h-11 rounded-xl bg-primary hover:bg-accent text-primary-foreground font-semibold text-sm transition-all shadow-[0_0_20px_rgba(0,243,227,0.3)] hover:shadow-[0_0_30px_rgba(0,243,227,0.5)] active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2"
             data-testid="button-login"
           >
@@ -117,10 +150,15 @@ export function LoginPage() {
 
           <button
             type="button"
-            className="w-full h-11 rounded-xl bg-white dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-foreground font-semibold text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-3"
+            onClick={handleGoogle}
+            disabled={isLoading || isGoogleLoading}
+            className="w-full h-11 rounded-xl bg-white dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-foreground font-semibold text-sm transition-all active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-3"
             data-testid="button-google-login"
           >
-            <FcGoogle className="h-5 w-5" />
+            {isGoogleLoading
+              ? <div className="h-4 w-4 border-2 border-[#00A3A6]/30 border-t-[#00A3A6] rounded-full animate-spin" />
+              : <FcGoogle className="h-5 w-5" />
+            }
             <span>Conectar com Google</span>
           </button>
         </form>

@@ -1,0 +1,44 @@
+Você é um Engenheiro de Software Senior especialista em Backend e Banco de Dados. Estamos iniciando a Fase 2 (Persistência e Backend) da EliteMed utilizando o Supabase como Banco de Dados/Auth e preparando a integração para envio de e-mails via Brevo. 
+
+Para evitar tabelas infladas e garantir o Princípio da Responsabilidade Única, vamos modelar e implementar estritamente o Bloco 1 (Autenticação, Segurança e Logs de Sessão).
+
+OBJETIVO DO PROMPT [BACKEND-1 - Arquitetura de Autenticação e Logs]:
+Configurar a infraestrutura de dados para o login tradicional (com e-mail, senha e confirmação de e-mail) e Login com o Google, além de criar as tabelas isoladas de auditoria de tempo logado.
+
+---
+
+1. ESPECIFICAÇÃO DO BANCO DE DADOS (POSTGRESQL / SUPABASE)
+Gere os scripts SQL e aplique-os no banco de dados para criar as seguintes tabelas perfeitamente normalizadas no schema public:
+
+A) TABELA: public.user_security_meta
+- id: uuid (Primary Key, referenciando auth.users(id) ON DELETE CASCADE)
+- email_confirmed_at: timestamp with time zone (nulo até que o link de confirmação do e-mail seja clicado)
+- auth_provider: text (Valor padrão: 'email'. Se logar com o Google, vira 'google')
+- created_at: timestamp with time zone (default now())
+
+B) TABELA: public.user_activity_logs (Isolada para computar tempo de uso do Perfil Privado)
+- id: bigserial (Primary Key)
+- user_id: uuid (Foreign Key apontando para auth.users(id) ON DELETE CASCADE)
+- login_at: timestamp with time zone (default now())
+- logout_at: timestamp with time zone (nulo até o encerramento da sessão)
+- duration_seconds: integer (calculado no logout ou via heartbeat)
+
+C) TABELA: public.user_sessions_active
+- session_id: uuid (Primary Key)
+- user_id: uuid (Foreign Key apontando para auth.users(id) ON DELETE CASCADE)
+- client_ip: text
+- user_agent: text
+- last_activity: timestamp with time zone (default now())
+
+2. TRIGGER DE SINCRONIZAÇÃO AUTOMÁTICA (SQL TRADICIONAL DO SUPABASE)
+Crie uma function e um TRIGGER no banco de dados para que, sempre que um novo registro surgir na tabela nativa 'auth.users' (via cadastro por e-mail ou via Google Auth), um registro correspondente seja criado automaticamente em 'public.user_security_meta', inicializando a conta de forma segura.
+
+3. ESTREUTURA DE CÓDIGO (TYPESCRIPT / CLIENT BACKEND)
+- Crie um arquivo de configuração centralizado para o cliente do Supabase (utilizando variáveis de ambiente para process.env.VITE_SUPABASE_URL e process.env.VITE_SUPABASE_ANON_KEY).
+- Desenvolva os métodos/funções estáticos para:
+  * signUpWithEmail(email, password): Dispara o cadastro coletando o fluxo do Supabase que exige confirmação por e-mail.
+  * signInWithEmail(email, password): Efetua o login tradicional por e-mail.
+  * signInWithGoogle(): Inicializa o fluxo OAuth2 nativo do Supabase focado estritamente na conta do Google.
+  * signOutUser(): Efetua o logoff e atualiza o registro na tabela 'user_activity_logs' preenchendo o 'logout_at'.
+
+Certifique-se de que o build continue limpo, que nenhuma tabela de perfil ou dados pessoais seja misturada neste momento (manter o isolamento do Bloco 1) e que os tipos do TypeScript estejam estritamente definidos. Avise assim que a infraestrutura estiver de pé!
