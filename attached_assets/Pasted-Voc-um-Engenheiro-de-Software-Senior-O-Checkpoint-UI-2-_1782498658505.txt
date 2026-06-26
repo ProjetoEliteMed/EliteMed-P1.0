@@ -1,0 +1,46 @@
+Você é um Engenheiro de Software Senior. O Checkpoint [UI-2] ficou perfeito! Agora vamos avançar para o [UI-3], desenvolvendo a interface do Lobby de Treino / Matchmaking e o componente interativo do "Instacheck". Tudo deve ser feito de forma estática (dados mockados) usando nossa arquitetura de Dual-Glassmorphism, responsividade e tokens de cores oficiais.
+
+OBJETIVO DO PROMPT [UI-3]:
+Criar a tela de Lobby (acessada ao clicar em 'Iniciar treino' ou simulada dentro da aba Início) e os dois modais principais de pareamento: o Convite Coletivo (Instacheck) e o Convite Direto entre médicos.
+
+---
+
+1. DIRETRIZES VISUAIS (MARCA ELITEMED):
+- Cores: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy (#01162B a #0A2540), Ice White (#F4F7F6)
+- Estilo: Vidro translúcido premium, cantos arredondados, desfoque de fundo (backdrop-blur-md) e bordas finas com reflexo.
+
+2. COMPONENTES A SEREM CRIADOS NA INTERFACE DO LOBBY:
+Quando o usuário estiver na tela de pareamento, monte um layout limpo dividido em duas partes (ou colunas no desktop):
+
+A) BARRA DE PESQUISA E CONTROLE SUPERIOR:
+- Um campo de busca vitrificado para procurar colegas por nome.
+- Um indicador com um ponto pulsante ciano exibindo o número de médicos online no momento (ex: "42 Médicos Online").
+- Um botão de destaque chamado "Instacheck" com o ícone de um Raio (Lucide: Zap).
+
+B) LISTA ALFABÉTICA DE MÉDICOS (CARDS VITRIFICADOS):
+Exiba uma lista em grid responsivo (1 coluna no mobile, 2 ou 3 no desktop) simulando outros usuários na plataforma. Cada card de médico deve conter:
+- Avatar redondo com as iniciais do colega.
+- Nome (ex: "Dr. André Silva") e especialidade/foco (ex: "Foco: Ginecologia").
+- Indicador visual de status em 3 cores (Bolinha colorida ao lado do nome):
+  * Verde: Disponível
+  * Amarelo: Ausente / Em Pausa
+  * Vermelho: Em Simulação (Ocupado)
+- Barra de Ações Rápidas no card: Ícone de Estrela (Favoritar), Ícone de Mensagem (Chat Privado) e um Botão "Convidar" (ativo apenas para quem está Verde/Disponível).
+
+3. MODAIS INTERATIVOS DE COMBATE/MATCHMAKING (AÇÕES COM ESTADO EM TELA):
+
+A) MODAL DO BOTÃO "INSTACHECK" (BUSCA RÁPIDA DE PARCEIRO):
+- Ao clicar no botão "Instacheck", abra um modal centralizado de vidro denso que bloqueia o fundo da tela.
+- Elementos: Ícone de raio grande em Cyan Electric piscando suavemente (animação pulse do Tailwind), texto "Procurando parceiro de treino ideal...", uma barra de carregamento ou spinner infinito e um botão proeminente de "Cancelar Busca".
+
+B) MODAL DE CONVITE RECEBIDO (TIMER DE 30 SEGUNDOS):
+- Adicione um botão temporário na tela "Simular Convite Recebido" para testarmos este estado visual.
+- Ao ser acionado, abre um modal de vidro notificando que outro médico está te chamando para uma simulação (ex: "Dra. Juliana Mendes convidou você para uma Estação de Pediatria").
+- Elementos: Foto/Avatar de quem convida, botões "Recusar" (vermelho/translúcido) e "Aceitar" (Verde/Cyan brilhante).
+- Timer Regressivo: Exiba um contador visual regressivo de 30 para 0 segundos (simulado via componente ou estático regredindo) para criar o senso de urgência do OSCE.
+
+4. REQUISITOS TÉCNICOS:
+- Mantenha os estados dos modais abertos/fechados gerenciados por useState simples no React para que possamos clicar e testar a interface perfeitamente.
+- Garanta que tanto no Light quanto no Dark Mode o contraste de leitura dos nomes dos médicos na lista seja absoluto.
+
+Desenvolva estes componentes na plataforma e avise assim que o Lobby e os Modais do Instacheck estiverem prontos para testes!

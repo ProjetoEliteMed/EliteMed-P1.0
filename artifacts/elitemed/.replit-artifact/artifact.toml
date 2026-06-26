@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "EliteMed"
+version = "1.0.0"
+id = "artifacts/elitemed"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26217
+
+[services.development]
+run = "pnpm --filter @workspace/elitemed run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/elitemed", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/elitemed/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26217"
+BASE_PATH = "/"

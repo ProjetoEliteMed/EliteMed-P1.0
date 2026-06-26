@@ -1,0 +1,56 @@
+Você é um Engenheiro de Software Senior. O Checkpoint [UI-3] ficou espetacular! Vamos avançar para o [UI-4], desenvolvendo o Motor da Estação OSCE (A rota /simulacao ou /estacao). Esta é a interface mais complexa e importante da EliteMed, onde ocorre o treino prático de 10 minutos. Siga estritamente o design Dual-Glassmorphism, responsividade e nossa paleta de cores.
+
+OBJETIVO DO PROMPT [UI-4]:
+Criar a jornada visual da simulação estática (dados mockados), dividida em 3 sub-telas principais gerenciadas por estados básicos de visualização (A: Seleção de Papel, B: Preparação, C: A Estação em Execução com visão dividida de papéis).
+
+---
+
+1. DIRETRIZES VISUAIS (MARCA ELITEMED):
+- Cores: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy (#01162B a #0A2540), Ice White (#F4F7F6)
+- Estilo: Vidro translúcido premium, cantos arredondados, desfoque de fundo (backdrop-blur-md) e bordas finas com reflexo.
+
+2. ETAPA A — TELA DE SELEÇÃO DE PAPÉIS:
+Ao entrar na rota da simulação, exiba um modal ou painel centralizado de vidro perguntando: "Qual será seu papel nesta simulação?" com 3 cards de seleção clicáveis:
+- Card 1: "Médico (Candidato)" -> Com um ícone de estetoscópio.
+- Card 2: "Paciente Ator / Avaliador" -> Com um ícone de prancheta ou máscara de teatro.
+- Card 3: "Aleatório" -> Com um ícone de dados (Lucide: Dice5).
+Inclua um botão inferior "Avançar".
+
+3. ETAPA B — TELA DE PREPARAÇÃO (COUNTDOWN DE ENTRADA):
+Ao selecionar um papel e avançar, exiba uma tela com um aviso dinâmico dependendo da escolha:
+- Se selecionou Paciente: Exibir "Configurando sala... Defina o tempo da estação (padrão 10 min)" e um botão "Iniciar Estação".
+- Se selecionou Médico: Exibir uma mensagem em um card de vidro denso: "Aguardando o Paciente iniciar a estação..." acompanhado de um contador regressivo circular estático de 5 segundos para simular a leitura do caso clínico na porta da sala.
+
+4. ETAPA C — A INTERFACE DA ESTAÇÃO EM EXECUÇÃO:
+Esta tela apresenta o painel ativo da simulação. Estruture o layout com os seguintes elementos fixos:
+
+A) CRONÔMETRO CENTRALIZADO (TOP BAR):
+- No topo, um painel vitrificado exibindo um cronômetro digital em destaque na cor Cyan Electric (#00F3E3) (ex: "08:42") piscando em vermelho caso falte menos de 1 minuto, e um botão discreto de "Encerrar Simulação".
+
+B) AS 3 ABAS ESTRUTURAIS DA ESTAÇÃO:
+Abaixo do cronômetro, crie um menu horizontal com 3 abas que mudam o conteúdo central:
+  1. Tarefas (O comando da questão)
+  2. Impressos (Exames e laudos que podem ser liberados)
+  3. PEP (Prontuário Eletrônico do Paciente / Checklist de Avaliação)
+
+C) COMPORTAMENTO CONDICIONAL DAS ABAS CONFORME O PAPEL (MOCKADO):
+Adicione um seletor discreto no topo da tela ("Alternar Visão: Médico / Paciente") para podermos testar as duas interfaces estáticas nesta mesma rota:
+
+- VISÃO DO MÉDICO (CANDIDATO):
+  * Aba Tarefas: Exibe o texto com as instruções do caso (ex: "Paciente de 45 anos com dor torácica... Conduta médica imediata.").
+  * Aba Impressos: Inicialmente exibe uma lista de exames bloqueados com um ícone de cadeado (ex: "Eletrocardiograma - Aguardando liberação do ator").
+  * Aba PEP: Exibe um aviso visual bloqueando o conteúdo: "O Prontuário e Checklist são restritos ao avaliador durante a simulação."
+
+- VISÃO DO PACIENTE ATOR / AVALIADOR:
+  * Aba Tarefas: Exibe o roteiro secreto completo, falas sugeridas e o que ele deve simular fisicamente.
+  * Aba Impressos: Exibe a lista de exames com um botão verde "Liberar para o Médico" ao lado de cada um (ex: clicar simula a liberação do PDF/Imagem do exame).
+  * Aba PEP (Checklist do OSCE): Exibe um checklist interativo com vários itens médicos (ex: "Lavou as mãos ao entrar?", "Aferiu a pressão arterial?"). Ao lado de cada item, exiba 3 botões redondos de pontuação: [Adequado] (Teal/Ciano), [Parcial] (Amarelo), [Inadequado] (Vermelho).
+
+5. INTERFACE DE PÓS-ESTAÇÃO (TELA DE FEEDBACK):
+Crie um estado de encerramento. Quando a simulação acaba, exiba uma tela com:
+- A nota final calculada automaticamente em porcentagem baseado no checklist.
+- O PEP/Checklist totalmente desbloqueado para o Médico ver onde errou.
+- Um componente de feedback por estrelas (1 a 5) para avaliar a dificuldade.
+- Dois botões inferiores: "Salvar Relatório" e "Voltar ao Início".
+
+Gerencie essas telas através de botões de simulação de passos na interface para facilitar a revisão visual. Avise quando finalizar o motor da simulação!

@@ -1,0 +1,33 @@
+Você é um Engenheiro de Software Senior. O Checkpoint [UI-4] foi um marco histórico no projeto! Agora vamos construir o [UI-5], que engloba a Central de Conteúdos Teóricos e Multimídia através das páginas de "Resumos" e "Elitecast". Ambas devem seguir o Design System Dual-Glassmorphism, responsividade impecável e suporte a temas.
+
+OBJETIVO DO PROMPT [UI-5]:
+Criar as interfaces estáticas (dados mockados) para a leitura de materiais técnicos (/resumos) e consumo de áudio/podcasts (/elitecast), conectando-as aos respectivos cards da Dashboard principal.
+
+---
+
+1. DIRETRIZES VISUAIS (MARCA ELITEMED):
+- Cores: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy (#01162B a #0A2540), Ice White (#F4F7F6)
+- Estilo: Vidro translúcido, desfoque de fundo (backdrop-blur-md) e efeito hover de elevação e brilho.
+
+2. PÁGINA DE RESUMOS (/resumos):
+Crie uma interface moderna de biblioteca de cards de estudo:
+- Topo: Barra de pesquisa de artigos e um seletor de filtros por grandes áreas médicas (Clínica Médica, Cirurgia, Pediatria, Ginecologia e Obstetrícia, Preventiva).
+- Grid de Resumos (2 colunas no mobile, 3 ou 4 no desktop): Cards de vidro contendo:
+  * Badge colorido com a área (ex: "Pediatria" em roxo/translúcido).
+  * Título impactante (ex: "Crise Asmática na Emergência").
+  * Tempo estimado de leitura (ex: "⏱ 8 min de leitura").
+  * Botão de ação "Ler Resumo".
+- Modal de Leitura Completa: Ao clicar em "Ler Resumo", abra um modal de tela cheia ou expandido simulando o leitor de PDF/Texto limpo, com tipografia impecável, marcadores de tópicos importantes (Checklist de Conduta) e um botão "Marcar como Lido" que adiciona um check visual ao card.
+
+3. PÁGINA DE ELITECAST (/elitecast):
+Crie um agregador de podcasts/aulas em áudio especializado para médicos:
+- Topo: Banner em destaque com o episódio mais recente (ex: "Elitecast #42 - Manejo da Sepse Grave").
+- Lista de Episódios: Organizados em linhas verticais ou grid compacto. Cada linha deve exibir a capa do episódio (uma variação geométrica de vidro com as cores da marca), o título, a duração (ex: "24:15") e um botão circular de "Play".
+- Player de Áudio Persistente (Bottom Player): Ao clicar no Play de qualquer episódio, faça surgir uma barra fixa logo acima da NavBar (Mobile) ou no rodapé da tela (Desktop). 
+  * Este player de vidro deve exibir o título do áudio tocando, botão de Play/Pause funcional (gerenciando estado), barra de progresso simulada com a cor Cyan Electric (#00F3E3) e controle de velocidade de reprodução (1x, 1.5x, 2x) — essencial para médicos que estudam na correria.
+
+4. REQUISITOS TÉCNICOS:
+- Vincule as rotas no sistema de navegação e certifique-se de que os cards correspondentes na Dashboard (/dashboard) redirecionem perfeitamente para cá.
+- Garanta que o player de áudio não quebre o layout das páginas ao aparecer na base da tela.
+
+Implemente a Central de Conteúdos e me avise assim que as páginas de Resumos e o Player do Elitecast estiverem operacionais!

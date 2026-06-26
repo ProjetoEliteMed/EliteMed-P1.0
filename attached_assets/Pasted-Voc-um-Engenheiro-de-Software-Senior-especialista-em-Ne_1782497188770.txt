@@ -1,0 +1,67 @@
+Você é um Engenheiro de Software Senior especialista em Next.js (App Router), Tailwind CSS e TypeScript. Vamos iniciar o desenvolvimento da plataforma EliteMed (Simulações e Mentorias Revalida OSCE), focando estritamente na Fase 1: Frontend Estático e Visual (Design-Driven). Não crie conexões com banco de dados ou APIs reais ainda; use dados fictícios (mockados) estruturados e tipados para simular o comportamento da interface.
+
+OBJETIVO DO PROMPT [UI-1]:
+Configurar a base do projeto, o Design System de "Dual-Glassmorphism" (Claro e Escuro) baseado na marca e construir as telas completas de Login e Cadastro da EliteMed, garantindo que todo o layout seja 100% responsivo (otimizado tanto para dispositivos Mobile quanto para Desktop).
+
+---
+
+1. DIRETRIZES DA MARCA & PALETA DE CORES (OBRIGATÓRIO):
+Configure os seguintes tokens de colares estendidos no arquivo global de configuração do Tailwind:
+- Nome do Aplicativo: "EliteMed"
+- Frase de Efeito Oficial: "Formando médicos de elite"
+- Cyan Electric / Accent Max: #00F3E3 (Usar para estados ativos, botões primários brilhantes, foco e contornos)
+- Teal Medical / Hover: #00A3A6 (Usar para transições, links secundários e contrastes médios)
+- Dark Navy (Fundo Dark Mode): #01162B a #0A2540 (Base profunda para o tema escuro)
+- Ice White / Clinic (Fundo Light Mode): #F4F7F6 e #FFFFFF (Base clara e limpa)
+
+2. ENGENHARIA DE TEMAS (DUAL-GLASSMORPHISM):
+Crie suporte nativo para alternância de classes (.dark na raiz html) utilizando um contexto React simples para o estado do tema. Ambas as variações devem seguir rigorosamente o efeito de vidro ("glassmorphism"):
+- Dark Glass: Fundo translúcido (ex: rgba(255,255,255, 0.03)), backdrop-blur denso (md a xl), bordas finas com reflexo simulado (border border-white/10).
+- Light Glass: Fundo translúcido claro (ex: rgba(255,255,255, 0.4)), backdrop-blur idêntico, bordas finas com reflexo sutil (border border-black/5 ou border-teal-500/10).
+
+3. REGRA DE RESPONSIVIDADE (MOBILE & DESKTOP):
+Toda a plataforma deve se adaptar dinamicamente ao tamanho da tela. Use as diretivas do Tailwind (ex: flex-col md:flex-row, w-full md:max-w-md) para que:
+- No Mobile: Os elementos se empilhem verticalmente de forma confortável, ocupando bem a tela do celular com margens seguras (padding ideal para toque).
+- No Desktop: Os cartões centralizem elegantemente, aproveitando o espaço horizontal sem esticar os campos de forma exagerada.
+
+4. ESTRUTURA DE ARQUIVOS ALVO (MANTENHA LIMPO):
+Organize o projeto rigorosamente dentro de /src:
+- /src/app (Roteamento e páginas: layout.tsx, page.tsx para login, /cadastro/page.tsx, /dashboard/page.tsx)
+- /src/components (Componentes visuais reutilizáveis: GlassCard, ThemeToggle, Button, Input)
+- /src/context (ThemeContext)
+- /src/types (Definições TypeScript para os formulários e usuários)
+
+5. COMPONENTES E INTERFACES A SEREM CRIADAS NESTA ETAPA:
+
+A) HEADER GLOBAL DE TESTE (Fixo no topo):
+- Um container responsivo que se ajusta à largura da tela.
+- Exibir espaço para o logotipo "EliteMed" (substitua temporariamente por um texto estilizado em bold com o ícone de serpente/medicina usando lucide-react).
+- Incluir o botão interativo de alternância de tema (Ícone Sol/Lua do lucide-react) que injeta/remove a classe `.dark` e atualiza a interface instantaneamente.
+
+B) TELA DE LOGIN (Rota raiz: / ou /login):
+- Centralizada em um Card de Vidro Flutuante com efeitos premium.
+- No mobile o card deve ocupar quase toda a largura da tela (w-[92%]), e no desktop deve ser limitado a uma largura máxima elegante (md:max-w-md).
+- Apresentar em destaque no card a marca "EliteMed" acompanhada imediatamente abaixo pela frase de efeito oficial: "Formando médicos de elite".
+- Fundo da página contendo auroras difusas (blur em círculos coloridos) que acompanham o tema.
+- Formulário com campos estruturados (E-mail e Senha) contendo estados de hover/focus na cor Cyan Electric (#00F3E3).
+- Opção "Lembrar de mim" e link "Esqueci minha senha" dispostos de forma responsiva.
+- Botão principal de login com efeito de brilho e botão secundário "Conectar com Google" utilizando o ícone correspondente.
+- Link inferior direcionando para a rota de cadastro.
+
+C) TELA DE CADASTRO (Rota: /cadastro):
+- Card de vidro estendido contendo no cabeçalho a marca "EliteMed" e a frase oficial: "Formando médicos de elite".
+- Para desktop, use um grid de duas colunas (md:grid-cols-2) para organizar os campos e evitar rolagem excessiva. No mobile, os campos devem ficar em coluna única de rolagem fluida.
+- Formulário modular dividido de forma organizada em seções:
+  1. Dados de Acesso: E-mail, Senha e Confirmação de Senha.
+  2. Dados Pessoais: Nome Completo, Telefone (com máscara simulada), Localidade (Cidade/Estado), CPF, Data de Nascimento.
+  3. Perfil: Um seletor visual para upload de foto (simulado com um avatar placeholder redondo clicável).
+- Rodapé do formulário ocupando a largura total, contendo checkbox obrigatório e estilizado de "Li e aceito os Termos de Uso e Políticas de Privacidade".
+- Botão de envio principal e link de retorno para a tela de login.
+
+6. REQUISITOS TÉCNICOS:
+- Use TypeScript rígido em todos os componentes para evitar erros.
+- Utilize ícones da biblioteca `lucide-react`.
+- Garanta que toda a tipografia mude dinamicamente: texto em branco puro/prata no Dark Mode, texto em Dark Navy/Cinza escuro no Light Mode para legibilidade máxima.
+- Não crie código redundante ou arquivos duplicados. Faça modificações incrementais limpas.
+
+Crie os arquivos necessários e estruture as telas conforme detalhado acima. Avise quando concluir para passarmos à validação visual.

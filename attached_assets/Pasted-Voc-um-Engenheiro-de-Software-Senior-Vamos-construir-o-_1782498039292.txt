@@ -1,0 +1,37 @@
+Você é um Engenheiro de Software Senior. Vamos construir o layout base da Dashboard principal da EliteMed (/dashboard) de forma 100% estática e visual (dados mockados), utilizando como base estrutural de layout a imagem "image_f4fce9.png". Mantenha rigorosamente o design Dual-Glassmorphism, a nossa paleta de cores e as regras de responsividade abaixo.
+
+OBJETIVO DO PROMPT [UI-2]:
+Criar a barra de navegação inferior/lateral persistente (5 abas) e a página da Dashboard (/dashboard) com o cabeçalho de boas-vindas, cards de status, o grande botão horizontal de treino e o grid responsivo de funcionalidades secundárias.
+
+---
+
+1. DIRETRIZES VISUAIS (RELEMBRANDO A MARCA ELITEMED):
+- Nome: "EliteMed" | Frase de Efeito: "Formando médicos de elite"
+- Cores: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy (#01162B a #0A2540), Ice White (#F4F7F6)
+- Estilo: Vidro translúcido (backdrop-blur, fundo semi-transparente, bordas finas com brilho/reflexo).
+
+2. ESTILO DA TOP BAR & COMPONENTES DE STATUS (BASEADO EM image_f4fce9.png):
+- No topo da Dashboard, exiba uma mensagem de boas-vindas marcante (ex: "Bem-vindo de volta, Dr. Lucas" ou "Admin") e o subtítulo "Pronto para evoluir hoje?".
+- À direita no cabeçalho, posicione o avatar do usuário, a indicação do cargo/perfil e o botão interativo de alternância de tema (Sol/Lua).
+- Logo abaixo do texto de boas-vindas, crie dois cards de status vitrificados lado a lado:
+  1. Card de Sequência Diária (com indicador numérico de dias e um ícone de raio ativo).
+  2. Card de Progresso Geral (exibindo o nível atual, uma barra de progresso horizontal vazada e a contagem de XP).
+
+3. O BOTÃO "INICIAR TREINO" (DESTAQUE MÁXIMO HORIZONTAL):
+- Logo abaixo dos cards de status, crie o botão "Iniciar treino" como um grande banner horizontal que ocupa toda a largura disponível da tela (de margem a margem), replicando o design de image_f4fce9.png.
+- Dentro do banner, inclua o título principal "Iniciar treino" e o subtítulo "Simule estações da prova prática".
+- À direita do banner, insira um ícone médico estilizado (como um estetoscópio da biblioteca lucide-react).
+- Efeito Interativo Vivo: Adicione uma borda sutil ou sombra pulsante em Cyan Electric (#00F3E3) que dê um aspecto "vivo" e neon ao botão, com efeito hover de leve expansão.
+
+4. GRID DE BOTÕES SECUNDÁRIOS RESPONSIVO:
+Abaixo do botão de treino, os botões restantes (Resumos, Elitecast, Plano de estudos, Conquistas, Rankings, Mentorias, Ajuda) devem ser organizados em um grid vitrificado:
+- No Mobile: Organizados estritamente em um grid de 2 colunas para navegação ergonômica.
+- No Desktop: Ajustado para se distribuir em fileiras horizontais limpas (3 a 4 colunas por linha).
+- Cada card deve exibir um ícone do lucide-react no topo esquerdo, um título em negrito e uma breve descrição cinza logo abaixo (ex: "Resumos - Conteúdo essencial").
+
+5. NAV BAR PERSISTENTE (5 ABAS):
+- No Mobile: Barra fixa na parte inferior da tela contendo as 5 abas: Início (Home), Chat (MessageSquare), Progresso (BarChart3), Notícias (Newspaper) e Perfil (User).
+- No Desktop: Barra lateral esquerda (Sidebar) fixa e elegante acompanhando o design de vidro.
+- Destaque a aba ativa com um efeito neon na cor Cyan Electric (#00F3E3).
+
+Implemente a interface estática baseada rigorosamente no layout de image_f4fce9.png e avise assim que finalizar!

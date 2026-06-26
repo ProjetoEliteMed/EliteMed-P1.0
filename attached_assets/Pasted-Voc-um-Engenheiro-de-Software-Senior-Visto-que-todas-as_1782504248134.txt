@@ -1,0 +1,38 @@
+Você é um Engenheiro de Software Senior. Visto que todas as telas principais do ecossistema do aluno já estão prontas e integradas, vamos construir a etapa final do Frontend Estático: O Painel Administrativo / Central do Mentor (Rota: /admin). Siga estritamente o padrão Dual-Glassmorphism, responsividade e nossa paleta de cores.
+
+OBJETIVO DO PROMPT [UI-6]:
+Criar a interface de gestão interna da plataforma, permitindo visualizar dados macro e gerenciar conteúdos de forma estática com componentes interativos.
+
+---
+
+1. DIRETRIZES VISUAIS (MARCA ELITEMED):
+- Cores: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy (#01162B a #0A2540), Ice White (#F4F7F6)
+- Estilo: Vidro translúcido, desfoque de fundo (backdrop-blur-md) e visual corporativo premium de alta fidelidade.
+
+2. COMPONENTES DO PAINEL ADMINISTRATIVO (/admin):
+Divida o painel de controle em abas internas ou seções bem distribuídas (Grid responsivo no mobile, Dashboard de controle no desktop):
+
+A) DASHBOARD DE OBSERVABILIDADE & MÉTRICAS AO VIVO:
+- Crie cards compactos com contadores simulando o uso da plataforma em tempo real:
+  * "Sessões Ativas" (Contador numérico + ponto verde pulsante).
+  * "Taxa de Conclusão de Estações" (Porcentagem em arco ou barra de progresso em Cyan Electric).
+  * "Novos Assinantes (Mês)" (Gráfico de linha simples simulado ou indicador de crescimento +15%).
+
+B) CONSTRUTOR MODULAR DE CHECKLISTS (INJETOR DE QUESTÕES):
+- Uma área onde o admin pode criar novas estações OSCE.
+- Campos estruturados: Nome da Estação, Especialidade (Dropdown), Tempo Limite.
+- Seção de Itens do Checklist (PEP): Um campo de texto aberto (`textarea`) onde o admin digita critérios e um botão "[+] Adicionar Item" que joga o texto para uma lista de visualização prévia com os botões [A / P / I].
+
+C) GERENCIADOR DE USUÁRIOS & MODERAÇÃO:
+- Uma tabela vitrificada listando alunos mockados contendo: Nome, E-mail, Status da Assinatura (Badge verde [Premium] ou cinza [Gratuito]).
+- Botões de ação rápida na linha da tabela: "Banir/Suspender" (Vermelho suave) e "Alterar Plano".
+
+D) CENTRAL DE MENTORIAS & FATURAMENTO:
+- Agenda de Mentorias: Uma lista das próximas salas de mentoria em grupo agendadas, exibindo data, horário e limite de alunos.
+- Card de Faturamento: Exibição estática de faturamento bruto mensal e número total de assinaturas ativas com um visual limpo e executivo.
+
+3. REQUISITOS TÉCNICOS:
+- Coloque um botão de acesso discreto na Dashboard principal ("Acessar Painel Admin") ou no perfil para podermos navegar até a rota `/admin`.
+- Garanta compatibilidade perfeita com o ThemeToggle (Modo Claro e Escuro vitrificados).
+
+Implemente esta interface administrativa e avise assim que concluir para finalizarmos a validação visual da Fase 1!
