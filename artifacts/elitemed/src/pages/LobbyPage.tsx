@@ -3,6 +3,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { Header } from '@/components/Header';
 import { InstaCheckModal } from '@/components/InstaCheckModal';
 import { InviteModal } from '@/components/InviteModal';
+import { PublicProfileModal, type PublicProfile } from '@/components/PublicProfileModal';
 import { motion } from 'framer-motion';
 import {
   Search,
@@ -15,16 +16,20 @@ import {
 import { Link } from 'wouter';
 import type { Doctor } from '@/types';
 
-const mockDoctors: Doctor[] = [
-  { id: '1', name: 'Dr. André Silva',     initials: 'AS', specialty: 'Ginecologia',    status: 'available' },
-  { id: '2', name: 'Dra. Beatriz Costa',  initials: 'BC', specialty: 'Pediatria',      status: 'away'      },
-  { id: '3', name: 'Dr. Carlos Melo',     initials: 'CM', specialty: 'Clínica Médica', status: 'busy'      },
-  { id: '4', name: 'Dra. Daniela Ramos',  initials: 'DR', specialty: 'Cirurgia',       status: 'available' },
-  { id: '5', name: 'Dr. Eduardo Lopes',   initials: 'EL', specialty: 'Psiquiatria',    status: 'available' },
-  { id: '6', name: 'Dra. Fernanda Luz',   initials: 'FL', specialty: 'Ginecologia',    status: 'away'      },
-  { id: '7', name: 'Dr. Gabriel Neves',   initials: 'GN', specialty: 'Neurologia',     status: 'busy'      },
-  { id: '8', name: 'Dra. Helena Moura',   initials: 'HM', specialty: 'Cardiologia',    status: 'available' },
-  { id: '9', name: 'Dr. Iago Ferreira',   initials: 'IF', specialty: 'Ortopedia',      status: 'available' },
+interface DoctorWithProfile extends Doctor {
+  profile: PublicProfile;
+}
+
+const mockDoctors: DoctorWithProfile[] = [
+  { id: '1', name: 'Dr. André Silva',     initials: 'AS', specialty: 'Ginecologia',    status: 'available', profile: { id:'l1', name:'Dr. André Silva',     initials:'AS', specialty:'Ginecologia',    ranking:22, stations:41, hoursTraining:29, avgGeneral:75, avgByArea:[{area:'Clínica Médica',avg:72},{area:'Cirurgia',avg:68},{area:'Pediatria',avg:71},{area:'Ginecologia',avg:88},{area:'Preventiva',avg:69}] } },
+  { id: '2', name: 'Dra. Beatriz Costa',  initials: 'BC', specialty: 'Pediatria',      status: 'away',      profile: { id:'l2', name:'Dra. Beatriz Costa',  initials:'BC', specialty:'Pediatria',      ranking:18, stations:53, hoursTraining:38, avgGeneral:79, avgByArea:[{area:'Clínica Médica',avg:74},{area:'Cirurgia',avg:70},{area:'Pediatria',avg:91},{area:'Ginecologia',avg:78},{area:'Preventiva',avg:73}] } },
+  { id: '3', name: 'Dr. Carlos Melo',     initials: 'CM', specialty: 'Clínica Médica', status: 'busy',      profile: { id:'l3', name:'Dr. Carlos Melo',     initials:'CM', specialty:'Clínica Médica', ranking:31, stations:36, hoursTraining:24, avgGeneral:70, avgByArea:[{area:'Clínica Médica',avg:82},{area:'Cirurgia',avg:62},{area:'Pediatria',avg:67},{area:'Ginecologia',avg:68},{area:'Preventiva',avg:65}] } },
+  { id: '4', name: 'Dra. Daniela Ramos',  initials: 'DR', specialty: 'Cirurgia',       status: 'available', profile: { id:'l4', name:'Dra. Daniela Ramos',  initials:'DR', specialty:'Cirurgia',       ranking:9,  stations:71, hoursTraining:55, avgGeneral:84, avgByArea:[{area:'Clínica Médica',avg:79},{area:'Cirurgia',avg:93},{area:'Pediatria',avg:78},{area:'Ginecologia',avg:83},{area:'Preventiva',avg:76}] } },
+  { id: '5', name: 'Dr. Eduardo Lopes',   initials: 'EL', specialty: 'Psiquiatria',    status: 'available', profile: { id:'l5', name:'Dr. Eduardo Lopes',   initials:'EL', specialty:'Psiquiatria',    ranking:27, stations:44, hoursTraining:32, avgGeneral:72, avgByArea:[{area:'Clínica Médica',avg:68},{area:'Cirurgia',avg:63},{area:'Pediatria',avg:74},{area:'Ginecologia',avg:71},{area:'Preventiva',avg:80}] } },
+  { id: '6', name: 'Dra. Fernanda Luz',   initials: 'FL', specialty: 'Ginecologia',    status: 'away',      profile: { id:'l6', name:'Dra. Fernanda Luz',   initials:'FL', specialty:'Ginecologia',    ranking:16, stations:58, hoursTraining:44, avgGeneral:81, avgByArea:[{area:'Clínica Médica',avg:77},{area:'Cirurgia',avg:73},{area:'Pediatria',avg:80},{area:'Ginecologia',avg:92},{area:'Preventiva',avg:74}] } },
+  { id: '7', name: 'Dr. Gabriel Neves',   initials: 'GN', specialty: 'Neurologia',     status: 'busy',      profile: { id:'l7', name:'Dr. Gabriel Neves',   initials:'GN', specialty:'Neurologia',     ranking:25, stations:40, hoursTraining:28, avgGeneral:71, avgByArea:[{area:'Clínica Médica',avg:78},{area:'Cirurgia',avg:65},{area:'Pediatria',avg:69},{area:'Ginecologia',avg:70},{area:'Preventiva',avg:67}] } },
+  { id: '8', name: 'Dra. Helena Moura',   initials: 'HM', specialty: 'Cardiologia',    status: 'available', profile: { id:'l8', name:'Dra. Helena Moura',   initials:'HM', specialty:'Cardiologia',    ranking:13, stations:64, hoursTraining:50, avgGeneral:82, avgByArea:[{area:'Clínica Médica',avg:89},{area:'Cirurgia',avg:75},{area:'Pediatria',avg:81},{area:'Ginecologia',avg:82},{area:'Preventiva',avg:78}] } },
+  { id: '9', name: 'Dr. Iago Ferreira',   initials: 'IF', specialty: 'Ortopedia',      status: 'available', profile: { id:'l9', name:'Dr. Iago Ferreira',   initials:'IF', specialty:'Ortopedia',      ranking:20, stations:48, hoursTraining:35, avgGeneral:74, avgByArea:[{area:'Clínica Médica',avg:71},{area:'Cirurgia',avg:84},{area:'Pediatria',avg:70},{area:'Ginecologia',avg:72},{area:'Preventiva',avg:68}] } },
 ];
 
 const statusConfig: Record<Doctor['status'], { color: string; label: string }> = {
@@ -37,6 +42,7 @@ export function LobbyPage() {
   const [search, setSearch] = useState('');
   const [instaCheckOpen, setInstaCheckOpen] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
+  const [publicProfile, setPublicProfile] = useState<PublicProfile | null>(null);
 
   const filtered = mockDoctors.filter((d) =>
     d.name.toLowerCase().includes(search.toLowerCase())
@@ -51,6 +57,7 @@ export function LobbyPage() {
       <Header />
       <InstaCheckModal isOpen={instaCheckOpen} onClose={() => setInstaCheckOpen(false)} />
       <InviteModal isOpen={inviteOpen} onClose={() => setInviteOpen(false)} />
+      <PublicProfileModal profile={publicProfile} onClose={() => setPublicProfile(null)} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10 flex flex-col gap-8">
 
@@ -136,7 +143,12 @@ export function LobbyPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-foreground text-sm truncate">{doctor.name}</span>
+                        <button
+                          onClick={() => setPublicProfile(doctor.profile)}
+                          className="font-bold text-foreground text-sm truncate hover:text-[#00F3E3] transition-colors text-left"
+                        >
+                          {doctor.name}
+                        </button>
                         <span
                           className="shrink-0 w-2 h-2 rounded-full"
                           style={{ backgroundColor: status.color }}

@@ -13,6 +13,12 @@ import { SimulacaoPage } from '@/pages/SimulacaoPage';
 import { ResumosPage } from '@/pages/ResumosPage';
 import { ElitecastPage } from '@/pages/ElitecastPage';
 import { AdminPage } from '@/pages/AdminPage';
+import { ChatPage } from '@/pages/ChatPage';
+import { PerfilPage } from '@/pages/PerfilPage';
+import { ProgressoPage } from '@/pages/ProgressoPage';
+import { NoticiasPage } from '@/pages/NoticiasPage';
+import { ConquistasPage } from '@/pages/ConquistasPage';
+import { RankingsPage } from '@/pages/RankingsPage';
 import { NavBar } from '@/components/NavBar';
 import { BottomPlayer } from '@/components/BottomPlayer';
 
@@ -29,6 +35,12 @@ function Router() {
       <Route path="/resumos" component={ResumosPage} />
       <Route path="/elitecast" component={ElitecastPage} />
       <Route path="/admin" component={AdminPage} />
+      <Route path="/chat" component={ChatPage} />
+      <Route path="/perfil" component={PerfilPage} />
+      <Route path="/progresso" component={ProgressoPage} />
+      <Route path="/noticias" component={NoticiasPage} />
+      <Route path="/conquistas" component={ConquistasPage} />
+      <Route path="/rankings" component={RankingsPage} />
       <Route component={NotFound} />
     </Switch>
   );

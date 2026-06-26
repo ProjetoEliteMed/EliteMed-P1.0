@@ -133,8 +133,8 @@ export function DashboardPage() {
             { icon: BookOpen,    title: "Resumos",          desc: "Conteúdo essencial",       color: "text-[#00A3A6] dark:text-[#00F3E3]", href: "/resumos"   },
             { icon: Podcast,     title: "Elitecast",        desc: "Aulas em áudio",            color: "text-[#00F3E3]",                      href: "/elitecast" },
             { icon: CalendarDays,title: "Plano de estudos", desc: "Organize sua rotina",       color: "text-[#00A3A6] dark:text-[#00F3E3]", href: null         },
-            { icon: Trophy,      title: "Conquistas",       desc: "Seus marcos alcançados",    color: "text-[#00F3E3]",                      href: null         },
-            { icon: Medal,       title: "Rankings",         desc: "Compare seu desempenho",    color: "text-[#00A3A6] dark:text-[#00F3E3]", href: null         },
+            { icon: Trophy,      title: "Conquistas",       desc: "Seus marcos alcançados",    color: "text-[#00F3E3]",                      href: "/conquistas" },
+            { icon: Medal,       title: "Rankings",         desc: "Compare seu desempenho",    color: "text-[#00A3A6] dark:text-[#00F3E3]", href: "/rankings"   },
             { icon: Users,       title: "Mentorias",        desc: "Sessões com especialistas", color: "text-[#00F3E3]",                      href: null         },
             { icon: HelpCircle,  title: "Ajuda",            desc: "Suporte e tutoriais",       color: "text-[#00A3A6] dark:text-[#00F3E3]", href: null         },
           ].map((feature, i) => {
