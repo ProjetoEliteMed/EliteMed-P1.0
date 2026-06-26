@@ -1,0 +1,88 @@
+Você é um Engenheiro de Software Senior especialista em UI/UX de alta fidelidade. Vamos concluir a Fase 1 (Frontend Estático) da EliteMed desenvolvendo o módulo de Chat baseado na imagem de referência "app ui.jfif" e reestruturando a rota de Perfil em duas visões (Pública e Privada), além de finalizar as demais telas pendentes.
+
+OBJETIVO DO PROMPT [UI-7 - Finalização do Frontend]:
+Substituir todos os stubs restantes e criar o frontend visual completo para as rotas: /chat, /progresso, /noticias, /perfil, /conquistas e /rankings.
+
+---
+
+1. DIRETRIZES VISUAIS DA MARCA (APLICADAS AO GLASSMORPHISM DE "app ui.jfif"):
+- Use um painel principal unificado com cantos ultra-arredondados (rounded-3xl) e backdrop-blur-lg intenso.
+- Cores: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy e Ice White.
+
+2. ROTA DE CHAT (/chat) - RÉPLICA FIEL DE "app ui.jfif":
+Divida a interface de mensagens em duas zonas principais dentro do grande painel de vidro:
+
+A) COLUNA ESQUERDA (PAINEL DE MENSAGENS / CONTATOS):
+- Fundo de vidro sutilmente mais escuro e fosco que o lado direito (exatamente como em app ui.jfif).
+- Título no topo: "Messages".
+- TOPO FIXADO: O primeiro item da lista deve ser estritamente o "Chat Público (Geral)", com um ícone de comunidade brilhante em Cyan Electric, indicando o canal global dos médicos.
+- Lista de Contatos Recorrentes: Exiba avatares redondos, nome do médico, última mensagem, horário e o pequeno indicador à direita.
+- Base da Coluna: Um botão vitrificado escrito "Iniciar conversa" (Lucide: UserPlus). Ao clicar, exiba dinamicamente uma barra de pesquisa de texto com efeito fade para buscar o nome de outros médicos.
+
+B) COLUNA DIREITA (JANELA DE CONVERSA ATIVA):
+- Fundo de vidro altamente translúcido deixando transparecer o fundo da aplicação de forma elegante.
+- Cabeçalho: Avatar do médico, nome (clicável para abrir o Perfil Público), telefone fictício e apenas o botão de informações (Lucide: Info). NÃO inclua ícones de chamada de áudio ou vídeo.
+- Balões de Mensagem (Design idêntico a app ui.jfif): 
+  * Mensagens recebidas: Balões em tom cinza-escuro translúcido alinhados à esquerda, com cantos arredondados e ponta direcional orgânica.
+  * Mensagens enviadas: Balões em tom médio alinhados à direita com a ponta apontando para o canto inferior direito.
+  * Micro-timestamp (horário) sutil dentro ou ao lado de cada balão.
+- Rodapé de Entrada: Barra horizontal longa e arredondada para digitação com ícone de anexo/microfone e um botão de "Send" (Enviar) retangular-arredondado à direita.
+
+3. NOVA ARQUITETURA DE PERFIL REVISADA (/perfil):
+Gerencie por estados internos duas visões completamente distintas nesta rota ou via modais/sub-rotas:
+
+A) PERFIL PRIVADO (Apenas o próprio usuário logado tem acesso):
+- Topo: Foto de perfil grande com um botão de sobreposição estilizado "Alterar Foto", e os campos editáveis para atualizar Nome, CRM, Foco de Residência e Instituição.
+- Seção de Dados Sensíveis: Exibição estruturada do CPF e e-mail em campos protegidos de leitura.
+- Painel de Gestão da Assinatura: Card de vidro premium detalhado exibindo:
+  * Status da conta: Badge [Membro Premium] ou [Plano Gratuito]
+  * Tempo de Uso: Métricas de "Dias Logados" e "Total de Horas Conectado"
+  * Expiração do Plano: Data exata da próxima renovação e contador destacado (ex: "Faltam 24 dias para expirar").
+- Base da Página (Zona de Perigo): Um container destacado em vermelho translúcido com um botão "Reiniciar Todas as Estatísticas". Ao ser clicado, exibe um modal de confirmação para resetar de fábrica todo o progresso, históricos de simulação, métricas e XP do usuário.
+
+B) PERFIL PÚBLICO (Acessível ao clicar no nome de qualquer médico no Lobby, Rankings ou Chat):
+- Exiba um card/modal de perfil imersivo com a foto do usuário e as seguintes métricas públicas de performance:
+  * Posição no Ranking Geral da plataforma (ex: "14º Lugar").
+  * Total de Estações OSCE Concluídas (ex: "48 simulados").
+  * Quantidade de Horas de Treino Prático na plataforma.
+  * Desempenho em Gráfico/Barras: Média Geral (ex: "82%") e a média individual por Grande Área (Clínica Médica, Cirurgia, Pediatria, Ginecologia, Preventiva).
+
+4. ROTAS RESTANTES:/conquistas E /rankings:
+- 
+- /conquistas: Mural com cards de troféus brilhando em ciano (desbloqueados) e cinza opaco (bloqueados).
+- /rankings: Tabela Leaderboard clássica por XP com a linha do usuário logado brilhando em Cyan Electric. adicionar ranking de média geral, ranking de média por grande área, também colocar usuários destaques e ranking de quantidade de estações concluidas.
+
+5. ROTA: /progresso (MÉTRICAS DO ALUNO)
+- Dashboard estatística com cards de vidro mostrando arcos de progresso geral (média geral de todas as estações independente da grande área) e para as grandes áreas do OSCE (Cirurgia, Pediatria, Clínica Médica, Medicina da Família e Comunidade, Ginecologia) e métricas de tempo de simulado acumulado, adicionar també quantidade de estações feitas no papel de paciente, de ator e a quantidade total entre as duas.
+- Gráficos interativos de evolução comparando as notas das estações concluidas.
+- Adicionar também um bloco com a pior e melhor grande área (por média de notas) do usuário
+Garanta que ao clicar nos nomes dos usuários no Lobby ou Chat, a tela/modal do Perfil Público abra perfeitamente. Código limpo e TypeScript rigoroso. Avise assim que concluir!
+
+
+6. ROTA: /noticias (FEED DE EDITAIS)
+1. DIRETRIZES VISUAIS E ALINHAMENTO COM O DESIGN SYSTEM:
+- Cores Oficiais: Cyan Electric (#00F3E3), Teal (#00A3A6), Dark Navy e Ice White.
+- Estilo: Vidro translúcido (backdrop-blur-md), bordas finas simulando reflexo e cantos suavizados (rounded-2xl a rounded-3xl).
+
+2. BARRA DE BUSCA E FILTROS HORIZONTAIS:
+- No topo da página, insira uma barra de pesquisa minimalista vitrificada acompanhada por um seletor de pílulas horizontais deslizantes (scroll horizontal suave) para filtrar as categorias de notícias (Ex: "Todos", "Editais Revalida", "Dicas OSCE", "Atualizações SUS 2025/2026").
+
+3. SEÇÃO "BREAKING NEWS" (DESTAQUES EM CARROSSEL) - INSPIRADO EM GoRead - News
+- Renderize um carrossel horizontal de cards de vidro expandidos para as notícias urgentes. Cada card deve possuir:
+  * Uma imagem de fundo marcante (focada em medicina, hospitais ou exames) com cantos arredondados robustos.
+  * Um badge flutuante brilhante em Cyan Electric no topo esquerdo (Ex: "Urgente" ou "INEP").
+  * O título da notícia em letras brancas e bold sobreposto diretamente na base da imagem, aplicando um gradiente escuro (overlay black-to-transparent) por baixo do texto para garantir contraste e legibilidade impecáveis.
+  * Indicador de paginação de slides (dots) discretos logo abaixo do carrossel.
+
+4. SEÇÃO "RECOMMENDATION" (FEED DE LISTA VERTICAL) - INSPIRADO EM GoRead - News
+- Logo abaixo do carrossel, crie um feed vertical com notícias complementares organizadas em linhas. Cada linha deve ser um mini-card de vidro contendo:
+  * À Esquerda: Uma miniatura quadrada da imagem (thumbnail) com cantos suavizados.
+  * À Direita: Alinhamento vertical do conteúdo contendo a tag da categoria sutilmente colorida, o título em destaque e um rodapé compacto exibindo o nome do autor do artigo (Ex: "Dr. André Silva") ao lado da data de publicação.
+
+5. MODAL DE LEITURA IMERSIVA COMPLETA:
+- Ao clicar em qualquer notícia do feed (seja do carrossel ou da lista), dispare a abertura de um modal expandido ou página de leitura limpa inspirada na terceira tela de "GoRead - News App.jfif":
+  * A imagem de cabeçalho assume o topo ocupando boa parte da tela de forma imersiva.
+  * O título ganha grande destaque e o texto jornalístico/técnico da matéria flui logo abaixo em um container de vidro denso de altíssima legibilidade.
+  * Insira botões discretos de "Voltar" ou "Fechar" flutuando no topo esquerdo da imagem para que o usuário retorne facilmente ao feed principal.
+
+Garanta total compatibilidade com o ThemeToggle (Light/Dark Mode), responsividade perfeita para mobile e desktop, e TypeScript estrito sem erros de build.
