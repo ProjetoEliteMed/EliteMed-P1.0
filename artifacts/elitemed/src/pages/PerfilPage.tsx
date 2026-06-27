@@ -31,15 +31,17 @@ const AREA_COLORS: Record<string, string> = {
 };
 
 const ROLE_LABELS: Record<UserRole, string> = {
-  aluno:  'Aluno',
-  mentor: 'Mentor',
-  admin:  'Admin',
+  aluno:        'Aluno',
+  mentor:       'Mentor',
+  colaborador:  'Colaborador',
+  admin:        'Admin',
 };
 
 const ROLE_STYLES: Record<UserRole, string> = {
-  aluno:  'bg-[#00F3E3]/10 text-[#00A3A6] dark:text-[#00F3E3] border-[#00F3E3]/20',
-  mentor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-  admin:  'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
+  aluno:        'bg-[#00F3E3]/10 text-[#00A3A6] dark:text-[#00F3E3] border-[#00F3E3]/20',
+  mentor:       'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+  colaborador:  'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+  admin:        'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
 };
 
 function getInitials(name: string): string {

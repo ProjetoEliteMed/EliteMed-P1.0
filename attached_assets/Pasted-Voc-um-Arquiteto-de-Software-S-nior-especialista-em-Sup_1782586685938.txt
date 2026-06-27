@@ -1,0 +1,59 @@
+Você é um Arquiteto de Software Sênior especialista em Supabase, PostgreSQL e TypeScript. Ajustamos as regras de negócio da EliteMed e agora temos oficialmente 4 papéis (roles) de usuário com permissões bem distintas na esteira de produção: 'aluno', 'mentor', 'colaborador' e 'admin'. O colaborador é o médico parceiro responsável por criar e alimentar a plataforma com novos casos clínicos.
+
+OBJETIVO:
+1. Atualizar as tipagens do frontend para suportar a nova role 'colaborador'.
+2. Criar a estrutura completa do arquivo de migração SQL em `artifacts/elitemed/supabase/migrations/002_stations.sql`. Este arquivo deve conter tanto a alteração da constraint da tabela anterior (profiles) quanto toda a modelagem do motor das Estações do OSCE (Cenários, Impressos e o PEP do Revalida).
+
+DIRETRIZES DE IMPLEMENTAÇÃO:
+
+1. FE: ATUALIZAÇÃO DE TIPOS (TypeScript):
+- Altere o tipo UserRole global (provavelmente em `src/types/profile.ts` ou `src/types/auth.ts`) para aceitar estritamente: 'aluno' | 'mentor' | 'colaborador' | 'admin'.
+- Certifique-se de que nenhum componente que consome esse tipo quebre ou gere avisos de compilação.
+
+2. BE: MODELAGEM SQL (Escrever e salvar estritamente no arquivo 002_stations.sql - Não executar no banco):
+
+O arquivo deve conter os seguintes blocos lógicos estruturados e comentados:
+
+-- BLOCO 1: ATUALIZAÇÃO DA ROLE DE PERFIS
+- Comando para derrubar a antiga restrição 'profiles_role_check' da tabela public.profiles.
+- Adicionar a nova constraint CHECK atualizada incluindo 'colaborador': CHECK (role IN ('aluno', 'mentor', 'colaborador', 'admin')).
+
+-- BLOCO 2: TABELA PRINCIPAL 'stations'
+Modelar o esqueleto oficial do INEP/Revalida e o fluxo de aprovação dos administradores:
+- id (uuid, primary key, default gen_random_uuid())
+- titulo (text, não nulo)
+- grande_area (text, não nulo - Ex: 'CM', 'CIR', 'PED', 'GO', 'MFC')
+- sub_area (text - Ex: 'Cardiologia', 'Infectologia')
+- dificuldade (integer, default 0 - avaliado de 0 a 5 estrelas no pós-estação)
+- briefing_porta (text, não nulo - o cenário que o médico lê na porta antes de iniciar)
+- roteiro_ator (text, não nulo - o roteiro secreto detalhado que guiará o paciente ator ou a IA)
+- status (text, não nulo, padrão 'Pendente' - deve conter CHECK para: 'Pendente', 'Em_Analise', 'Publicado', 'Ajustes_Necessarios', 'Recusado')
+- feedback_admin (text - justificativa e ajustes solicitados pelo admin ao colaborador)
+- criado_por (uuid, FK referenciando public.profiles(id) ON DELETE SET NULL)
+- created_at (timestamptz, default now())
+
+-- BLOCO 3: TABELA 'station_impressos' (Exames e Laudos Dinâmicos)
+- id (uuid, primary key)
+- station_id (uuid, FK referenciando public.stations(id) ON DELETE CASCADE)
+- nome_impresso (text, não nulo - Ex: 'Radiografia de Tórax', 'Hemograma')
+- arquivo_url (text, não nulo - link do PDF ou imagem do exame no storage)
+
+-- BLOCO 4: TABELA 'station_pep_items' (O Padrão Esperado de Procedimento)
+A estrutura de notas deve refletir fielmente o checklist interativo de pontuação do OSCE:
+- id (uuid, primary key)
+- station_id (uuid, FK referenciando public.stations(id) ON DELETE CASCADE)
+- bloco_titulo (text, não nulo - Ex: 'BLOCO 1 - Anamnese', 'BLOCO 2 - Exame Físico')
+- descricao_item (text, não nulo - A ação esperada, Ex: 'Perguntou sobre histórico de alergias?')
+- peso_adequado (numeric, default 1.0)
+- peso_parcial (numeric, default 0.5)
+- peso_inadequado (numeric, default 0.0)
+
+-- BLOCO 5: SECURITY (Row Level Security - RLS)
+- Ativar RLS em todas as 3 novas tabelas.
+- Configurar políticas de SELECT para 'stations', 'station_impressos' e 'station_pep_items':
+  * Se o status for 'Publicado', qualquer usuário autenticado pode ler.
+  * Se o status for diferente de 'Publicado', apenas o dono/criador (criado_por = auth.uid()) ou usuários com role 'admin' podem ler.
+- Configurar políticas de INSERT/UPDATE/DELETE:
+  * Permitido apenas se o usuário logado tiver a role 'colaborador' ou 'admin' em seu perfil público.
+
+Gere o arquivo .sql limpo e modular na árvore do projeto e garanta que o build do frontend permaneça com zero erros de compilação. Avise assim que o arquivo estiver pronto e as tipagens atualizadas!
