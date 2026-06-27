@@ -1,0 +1,34 @@
+Você é um Arquiteto de Software Sênior especialista em Supabase e Bancos de Dados Relacionais. O Bloco 1 de Autenticação foi um sucesso absoluto. Vamos iniciar o [BLOCO 2 - Perfis de Usuário e Controle de Acesso (RBAC)].
+
+OBJETIVO DO PROMPT [BACKEND-2.1 - Estruturação de Perfis e Tipagem]:
+Criar os tipos TypeScript correspondentes à tabela de perfis, desenvolver o hook de sincronização/carregamento do perfil e proteger as rotas com base no nível de acesso ('aluno', 'mentor', 'admin').
+
+DIRETRIZES DE IMPLEMENTAÇÃO:
+
+1. DEFINIÇÃO DE TIPOS (src/types/auth.ts ou similar):
+- Crie um tipo estrito para os papéis de usuário: type UserRole = 'aluno' | 'mentor' | 'admin';
+- Crie a interface Profile:
+  interface Profile {
+    id: string;
+    email: string;
+    nome_completo: string;
+    role: UserRole;
+    avatar_url?: string;
+    created_at: string;
+  }
+
+2. ATUALIZAÇÃO DO HOOK DE AUTENTICAÇÃO (src/lib/auth.ts ou hooks/useAuth):
+- Adapte a lógica de autenticação atual para que, imediatamente após o login bem-sucedido, o sistema faça uma busca na tabela 'profiles' do Supabase filtrando pelo ID do usuário logado (supabase.from('profiles').select('*').eq('id', user.id).single()).
+- Garanta que o estado global de autenticação exporte tanto o objeto 'user' do Supabase quanto o objeto 'profile' tipado com o nosso tipo customizado.
+
+3. COMPONENTE DE ROTA PROTEGIDA POR ROLE (ProtectedRoute):
+- Crie ou atualize o componente que intercepta o acesso às rotas.
+- Ele deve aceitar uma propriedade opcional (Ex: allowedRoles?: UserRole[]).
+- Se o usuário não estiver logado, redirecione para '/'.
+- Se o perfil do usuário for carregado e a role dele não estiver inclusa em allowedRoles, redirecione para uma nova página simples de "Acesso Negado" (/403) ou de volta para o Dashboard padrão do Aluno.
+
+4. MAPEAMENTO DAS ROTAS EM App.tsx:
+- Proteja a rota '/admin' e suas sub-abas para aceitarem estritamente perfis com role: ['admin'].
+- Crie uma rota inicial '/dashboard' ou atualize o fluxo para que alunos caiam em sua respectiva área de trabalho isolada.
+
+Certifique-se de que tudo compile perfeitamente sem erros de TypeScript e sem quebrar os formulários de autenticação criados no Bloco 1. Avise assim que a estrutura de tipagem e o roteamento baseado em Roles estiverem de pé!

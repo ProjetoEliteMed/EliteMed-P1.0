@@ -21,31 +21,66 @@ import { ConquistasPage } from '@/pages/ConquistasPage';
 import { RankingsPage } from '@/pages/RankingsPage';
 import { RecuperarSenhaPage } from '@/pages/RecuperarSenhaPage';
 import { NovaSenhaPage } from '@/pages/NovaSenhaPage';
+import { AcessoNegadoPage } from '@/pages/AcessoNegadoPage';
 import { NavBar } from '@/components/NavBar';
 import { BottomPlayer } from '@/components/BottomPlayer';
 import { AuthProvider } from '@/context/AuthContext';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
     <Switch>
+      {/* ── Rotas públicas ────────────────────────────────────── */}
       <Route path="/" component={LoginPage} />
       <Route path="/cadastro" component={RegisterPage} />
-      <Route path="/dashboard" component={DashboardPage} />
-      <Route path="/lobby" component={LobbyPage} />
-      <Route path="/simulacao" component={SimulacaoPage} />
-      <Route path="/resumos" component={ResumosPage} />
-      <Route path="/elitecast" component={ElitecastPage} />
-      <Route path="/admin" component={AdminPage} />
-      <Route path="/chat" component={ChatPage} />
-      <Route path="/perfil" component={PerfilPage} />
-      <Route path="/progresso" component={ProgressoPage} />
-      <Route path="/noticias" component={NoticiasPage} />
-      <Route path="/conquistas" component={ConquistasPage} />
-      <Route path="/rankings" component={RankingsPage} />
       <Route path="/recuperar-senha" component={RecuperarSenhaPage} />
       <Route path="/nova-senha" component={NovaSenhaPage} />
+      <Route path="/403" component={AcessoNegadoPage} />
+
+      {/* ── Rotas protegidas (qualquer usuário autenticado) ───── */}
+      <Route path="/dashboard">
+        <ProtectedRoute><DashboardPage /></ProtectedRoute>
+      </Route>
+      <Route path="/lobby">
+        <ProtectedRoute><LobbyPage /></ProtectedRoute>
+      </Route>
+      <Route path="/simulacao">
+        <ProtectedRoute><SimulacaoPage /></ProtectedRoute>
+      </Route>
+      <Route path="/resumos">
+        <ProtectedRoute><ResumosPage /></ProtectedRoute>
+      </Route>
+      <Route path="/elitecast">
+        <ProtectedRoute><ElitecastPage /></ProtectedRoute>
+      </Route>
+      <Route path="/chat">
+        <ProtectedRoute><ChatPage /></ProtectedRoute>
+      </Route>
+      <Route path="/perfil">
+        <ProtectedRoute><PerfilPage /></ProtectedRoute>
+      </Route>
+      <Route path="/progresso">
+        <ProtectedRoute><ProgressoPage /></ProtectedRoute>
+      </Route>
+      <Route path="/noticias">
+        <ProtectedRoute><NoticiasPage /></ProtectedRoute>
+      </Route>
+      <Route path="/conquistas">
+        <ProtectedRoute><ConquistasPage /></ProtectedRoute>
+      </Route>
+      <Route path="/rankings">
+        <ProtectedRoute><RankingsPage /></ProtectedRoute>
+      </Route>
+
+      {/* ── Rota restrita a administradores ──────────────────── */}
+      <Route path="/admin">
+        <ProtectedRoute allowedRoles={['admin']}>
+          <AdminPage />
+        </ProtectedRoute>
+      </Route>
+
       <Route component={NotFound} />
     </Switch>
   );
