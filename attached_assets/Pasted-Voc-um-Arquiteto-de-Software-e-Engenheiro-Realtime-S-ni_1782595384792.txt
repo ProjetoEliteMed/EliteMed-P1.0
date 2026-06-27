@@ -1,0 +1,37 @@
+Você é um Arquiteto de Software e Engenheiro Realtime Sênior especialista em Supabase (Realtime/Websockets) e React. Vamos iniciar o [BLOCO 4 - MOTOR DE SIMULAÇÃO OSCE REALTIME]. Deixaremos o LiveKit/WebRTC para a última etapa do projeto, focando agora estritamente na sincronização de estados, convites e fluxo de salas.
+
+OBJETIVO:
+1. Criar a estrutura de migração SQL para gerenciamento de salas e convites em `artifacts/elitemed/supabase/migrations/003_osce_rooms.sql`.
+2. Criar a página de [Lobby Central] em `/simulacao/lobby` onde os usuários visualizam médicos disponíveis e gerenciam convites.
+
+DIRETRIZES DE IMPLEMENTAÇÃO:
+
+1. MODELAGEM SQL (Salvar em 003_osce_rooms.sql - Não executar no banco):
+Crie a estrutura para suportar o pareamento ponto a ponto (P2P) de simulação:
+- Tabela `osce_rooms`:
+  * id (uuid, primary key, default gen_random_uuid())
+  * host_id (uuid, FK para profiles.id - quem enviou o convite)
+  * guest_id (uuid, FK para profiles.id - quem recebeu o convite)
+  * station_id (uuid, FK para stations.id, anulável inicialmente - escolhido na etapa de config)
+  * duracao_minutos (integer, default 10)
+  * status (text, padrão 'Pendente' - deve aceitar: 'Pendente', 'Aceito', 'Recusado', 'Configurando', 'Em_Andamento', 'Finalizado')
+  * papel_host (text - 'medico', 'paciente' ou 'aleatorio')
+  * papel_guest (text - 'medico', 'paciente' ou 'aleatorio')
+  * iniciado_em (timestamptz, anulável)
+  * created_at (timestamptz, default now())
+
+- Ative RLS na tabela `osce_rooms`:
+  * SELECT/INSERT/UPDATE: Permitido apenas se `auth.uid()` for igual a `host_id` OU `guest_id` (usuários da própria sala).
+
+2. INTERFACE DO LOBBY CENTRAL (`/simulacao/lobby`):
+Desenhe o painel de pareamento seguindo a identidade visual premium escuro/neon da EliteMed:
+- Grid de Usuários Disponíveis: Faça um fetch na tabela `profiles` trazendo usuários online que não estejam em simulação ativa. Exiba Nome, Avatar/Iniciais e um Badge brilhante Verde "Disponível".
+- Botão "Convidar para Simular": Ao lado de cada usuário, insira um botão que, ao ser clicado, realiza um INSERT na tabela `osce_rooms` definindo o usuário logado como `host_id` e o selecionado como `guest_id`, com status 'Pendente'.
+
+3. SISTEMA DE ESCUTA DE CONVITES (O Realtime Listener):
+- No componente global do Lobby, configure um listener do Supabase Realtime (`supabase.channel().on('postgres_changes'...)`) escutando inserções na tabela `osce_rooms` onde `guest_id` seja o ID do usuário atual e o status seja 'Pendente'.
+- Se um novo registro surgir, dispare imediatamente um Modal de Alerta flutuante na tela (Overlay com blur): "[Nome do Host] te convidou para uma simulação prática!". O modal deve conter dois botões:
+  * "Aceitar" -> Dá um UPDATE na sala mudando o status para 'Aceito' e redireciona ambos para `/simulacao/sala/[id]`.
+  * "Recusar" -> Dá um UPDATE mudando o status para 'Recusado' (o que fecha o modal e notifica o host).
+
+Mantenha o build limpo, sem erros de TypeScript e respeitando o ecossistema de rotas autenticadas!

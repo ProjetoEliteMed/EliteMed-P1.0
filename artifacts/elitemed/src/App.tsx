@@ -23,6 +23,7 @@ import { RecuperarSenhaPage } from '@/pages/RecuperarSenhaPage';
 import { NovaSenhaPage } from '@/pages/NovaSenhaPage';
 import { AcessoNegadoPage } from '@/pages/AcessoNegadoPage';
 import { CriarEstacaoPage } from '@/pages/CriarEstacaoPage';
+import { SimulacaoLobbyPage } from '@/pages/SimulacaoLobbyPage';
 import { NavBar } from '@/components/NavBar';
 import { BottomPlayer } from '@/components/BottomPlayer';
 import { AuthProvider } from '@/context/AuthContext';
@@ -49,6 +50,9 @@ function Router() {
       </Route>
       <Route path="/simulacao">
         <ProtectedRoute><SimulacaoPage /></ProtectedRoute>
+      </Route>
+      <Route path="/simulacao/lobby">
+        <ProtectedRoute><SimulacaoLobbyPage /></ProtectedRoute>
       </Route>
       <Route path="/resumos">
         <ProtectedRoute><ResumosPage /></ProtectedRoute>
