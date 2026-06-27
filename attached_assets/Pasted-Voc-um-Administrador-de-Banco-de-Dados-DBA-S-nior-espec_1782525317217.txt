@@ -1,0 +1,29 @@
+Você é um Administrador de Banco de Dados (DBA) Sênior especialista em PostgreSQL e Supabase. Já estruturamos os tipos e o contexto de Roles no frontend. Agora precisamos criar o script SQL definitivo para rodar no Editor SQL do Supabase.
+
+OBJETIVO DO PROMPT [BACKEND-2.2 - Script SQL de Perfis e Triggers]:
+Gerar o script SQL completo que cria a tabela 'profiles', define as restrições de integridade, configura a criação automática de perfis via Trigger e ativa a segurança básica (RLS).
+
+DIRETRIZES DO SCRIPT SQL:
+
+1. CRIAÇÃO DA TABELA 'profiles':
+- Deve conter:
+  * id (uuid, primary key, referenciando auth.users(id) com ON DELETE CASCADE).
+  * email (text, não nulo).
+  * nome_completo (text, não nulo).
+  * role (text, não nulo, valor padrão 'aluno').
+  * avatar_url (text, opcional).
+  * created_at (timestamp with time zone, padrão now()).
+- Adicione uma restrição de CHECK para garantir que a role só aceite os valores: 'aluno', 'mentor' ou 'admin'.
+
+2. FUNÇÃO E TRIGGER DE CRIAÇÃO AUTOMÁTICA (MUITO IMPORTANTE):
+- Crie uma função na linguagem plpgsql (Ex: handle_new_user()) que seja disparada sempre que um novo registro entrar em auth.users.
+- Essa função deve ler o new.id, new.email e extrair o nome completo a partir dos metadados do usuário (new.raw_user_meta_data ->> 'nome_completo'). Caso venha vazio, defina um fallback (como a parte antes do @ do e-mail).
+- A função deve inserir automaticamente esses dados na tabela pública.profiles, definindo a role como 'aluno' por padrão.
+- Crie o TRIGGER correspondente (Ex: on_auth_user_created) associado à tabela auth.users executando a função AFTER INSERT.
+
+3. REGRAS DE SEGURANÇA (RLS - Row Level Security):
+- Ative o RLS na tabela profiles (ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;).
+- Crie uma política que permita que qualquer usuário autenticado LEIA qualquer perfil (para listagens, chats ou interações).
+- Crie uma política que permita que o usuário atualIZE apenas o seu PRÓPRIO perfil (id = auth.uid()).
+
+Gere o código SQL completo em um bloco de código limpo, comentado passo a passo, e explique brevemente como devo aplicá-lo no painel do Supabase.
