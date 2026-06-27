@@ -124,9 +124,9 @@ export function LoginPage() {
                 Lembrar de mim
               </span>
             </label>
-            <a href="#" className="text-xs font-semibold text-primary hover:text-accent transition-colors">
+            <Link href="/recuperar-senha" className="text-xs font-semibold text-primary hover:text-accent transition-colors">
               Esqueci minha senha
-            </a>
+            </Link>
           </div>
 
           <button

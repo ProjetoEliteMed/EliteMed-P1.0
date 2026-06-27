@@ -19,6 +19,8 @@ import { ProgressoPage } from '@/pages/ProgressoPage';
 import { NoticiasPage } from '@/pages/NoticiasPage';
 import { ConquistasPage } from '@/pages/ConquistasPage';
 import { RankingsPage } from '@/pages/RankingsPage';
+import { RecuperarSenhaPage } from '@/pages/RecuperarSenhaPage';
+import { NovaSenhaPage } from '@/pages/NovaSenhaPage';
 import { NavBar } from '@/components/NavBar';
 import { BottomPlayer } from '@/components/BottomPlayer';
 import { AuthProvider } from '@/context/AuthContext';
@@ -42,6 +44,8 @@ function Router() {
       <Route path="/noticias" component={NoticiasPage} />
       <Route path="/conquistas" component={ConquistasPage} />
       <Route path="/rankings" component={RankingsPage} />
+      <Route path="/recuperar-senha" component={RecuperarSenhaPage} />
+      <Route path="/nova-senha" component={NovaSenhaPage} />
       <Route component={NotFound} />
     </Switch>
   );

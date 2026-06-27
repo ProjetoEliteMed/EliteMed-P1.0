@@ -1,0 +1,27 @@
+Você é um Engenheiro de Software Senior especialista em Segurança e UI/UX. Vamos finalizar por completo o Bloco 1 de Autenticação da EliteMed adicionando o fluxo completo de Recuperação de Senha ("Esqueci minha senha"). Use dados tipados, TypeScript rígido e o nosso Design System Dual-Glassmorphism.
+
+OBJETIVO DO PROMPT [BACKEND-1.2 - Fluxo de Recuperação de Senha]:
+Criar as rotas visuais, lógicas e seguras para permitir que o usuário recupere o acesso à sua conta via e-mail utilizando as funções nativas do Supabase.
+
+---
+
+1. DIRETRIZES VISUAIS (MANUTENÇÃO DA MARCA):
+- Mantenha a consistência com as páginas de Login e Cadastro: cartões centrais de vidro translúcido (backdrop-blur-md) sobre auroras difusas de fundo, com foco na cor Cyan Electric (#00F3E3).
+
+2. ROTA: /recuperar-senha (SOLICITAÇÃO DO LINK)
+- Crie uma nova página pública onde o usuário insere o e-mail cadastrado.
+- Insira um botão proeminente de vidro escrito "Enviar Link de Recuperação".
+- Conecte ao método correspondente do Supabase (supabase.auth.resetPasswordForEmail), configurando o redirectTo para apontar de volta para a nossa rota de redefinição (/nova-senha).
+- Adicione tratamento de estados: exiba uma mensagem de sucesso amigável em português (Ex: "E-mail de recuperação enviado! Verifique sua caixa de entrada.") ou mensagens de erro claras caso o e-mail não exista.
+
+3. ROTA: /nova-senha (REDEFINIÇÃO RESTRITA)
+- Crie uma página protegida ou interceptadora para onde o usuário será redirecionado após clicar no link recebido por e-mail.
+- A interface deve conter dois campos de texto vitrificados: "Nova Senha" e "Confirme a Nova Senha".
+- Implemente uma validação simples em tempo real (mínimo de 6 caracteres e verificação se ambas as senhas são idênticas).
+- Ao clicar em "Salvar Nova Senha", dispare a função nativa do Supabase (supabase.auth.updateUser) para persistir a nova senha no banco de dados.
+- Após o sucesso, exiba um alerta de confirmação e redirecione o usuário automaticamente para a tela de login (/).
+
+4. AJUSTES NA TELA DE LOGIN:
+- Atualize o link "Esqueci minha senha" existente na nossa LoginPage para que ele aponte e navegue corretamente para a nova rota pública /recuperar-senha.
+
+Certifique-se de que o sistema de rotas (React Router) trate essas novas URLs perfeitamente e que o build continue gerando zero erros de TypeScript. Avise assim que o fluxo estiver testado e funcionando!
