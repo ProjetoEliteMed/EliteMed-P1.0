@@ -45,13 +45,25 @@ export function PepBloco({ bloco, index, onChange, onRemove }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-black/8 dark:border-white/10 overflow-hidden">
-      {/* Block header */}
-      <div className="flex items-center gap-3 px-4 py-3 bg-black/[0.03] dark:bg-white/[0.04] border-b border-black/8 dark:border-white/10">
-        <GripVertical className="h-4 w-4 text-muted-foreground/50 shrink-0 cursor-grab" />
+    <div className={cn(
+      'rounded-2xl overflow-hidden',
+      'border border-black/8 dark:border-white/[0.08]',
+      'bg-white/40 dark:bg-white/[0.02] backdrop-blur-sm'
+    )}>
+      {/* ── Block header ─────────────────────────────────── */}
+      <div className={cn(
+        'flex items-center gap-2.5 px-4 py-3',
+        'bg-black/[0.025] dark:bg-white/[0.03]',
+        'border-b border-black/8 dark:border-white/[0.08]'
+      )}>
+        <GripVertical className="h-4 w-4 text-muted-foreground/40 shrink-0 cursor-grab" />
 
-        {/* Block number badge */}
-        <span className="flex-shrink-0 h-6 w-6 rounded-full bg-[#00A3A6] dark:bg-[#00F3E3] text-white dark:text-black text-xs font-extrabold flex items-center justify-center">
+        {/* Numbered badge */}
+        <span className={cn(
+          'flex-shrink-0 h-6 w-6 rounded-full text-xs font-extrabold',
+          'bg-[#00A3A6] dark:bg-[#00F3E3] text-white dark:text-black',
+          'flex items-center justify-center shadow-sm'
+        )}>
           {index + 1}
         </span>
 
@@ -60,11 +72,11 @@ export function PepBloco({ bloco, index, onChange, onRemove }: Props) {
           value={bloco.titulo}
           onChange={(e) => onChange({ ...bloco, titulo: e.target.value })}
           placeholder={`BLOCO ${index + 1} — Ex: Anamnese`}
-          className="flex-1 bg-transparent text-sm font-bold text-foreground placeholder:text-muted-foreground/50 focus:outline-none"
+          className="flex-1 bg-transparent text-sm font-bold text-foreground placeholder:text-muted-foreground/40 focus:outline-none"
         />
 
         <div className="flex items-center gap-2 ml-auto shrink-0">
-          <span className="text-xs font-bold text-[#00A3A6] dark:text-[#00F3E3] tabular-nums">
+          <span className="text-xs font-extrabold text-[#00A3A6] dark:text-[#00F3E3] tabular-nums">
             {maxScore.toFixed(1)} pts
           </span>
           <button
@@ -77,18 +89,18 @@ export function PepBloco({ bloco, index, onChange, onRemove }: Props) {
           <button
             type="button"
             onClick={onRemove}
-            className="p-1 rounded-lg text-muted-foreground hover:text-red-400 hover:bg-red-500/10 transition-all"
+            className="p-1 rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 transition-all"
           >
             <Trash2 className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Block body */}
+      {/* ── Block body ───────────────────────────────────── */}
       {!collapsed && (
         <div className="p-4 flex flex-col gap-3">
           {bloco.items.length === 0 && (
-            <p className="text-xs text-center text-muted-foreground py-4">
+            <p className="text-xs text-center text-muted-foreground py-4 border border-dashed border-black/10 dark:border-white/10 rounded-xl">
               Nenhum item ainda. Clique em "+ Adicionar item" para começar.
             </p>
           )}
@@ -106,9 +118,10 @@ export function PepBloco({ bloco, index, onChange, onRemove }: Props) {
             type="button"
             onClick={addItem}
             className={cn(
-              'flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg text-xs font-semibold transition-all',
-              'text-[#00A3A6] dark:text-[#00F3E3] border border-[#00A3A6]/30 dark:border-[#00F3E3]/30',
-              'hover:bg-[#00F3E3]/10'
+              'flex items-center gap-1.5 self-start mt-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all',
+              'text-[#00A3A6] dark:text-[#00F3E3]',
+              'border border-[#00A3A6]/25 dark:border-[#00F3E3]/25',
+              'hover:bg-[#00F3E3]/8 hover:border-[#00F3E3]/50'
             )}
           >
             <Plus className="h-3.5 w-3.5" />
