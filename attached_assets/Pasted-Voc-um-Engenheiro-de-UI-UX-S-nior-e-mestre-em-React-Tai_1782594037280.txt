@@ -1,0 +1,28 @@
+Você é um Engenheiro de UI/UX Sênior e mestre em React/Tailwind. O usuário já se promoveu a Admin no banco de dados e está com o painel desbloqueado. Agora, em vez de criar uma página limpa, vamos ADAPTAR e INTEGRAR a esteira de auditoria de estações no painel administrativo existente (`src/pages/AdminPage.tsx` ou equivalente).
+
+OBJETIVO:
+Modificar a página de Admin existente para incluir uma nova seção dedicada ao gerenciamento e homologação de estações criadas pelos colaboradores, preservando 100% da identidade visual atual (Sidebar escura, contadores em neon, cards com cantos arredondados e glassmorphism).
+
+DIRETRIZES DE IMPLEMENTAÇÃO:
+
+1. NOVO ITEM DE MENU / SUB-ABA NA SIDEBAR:
+- Adicione uma opção visualmente integrada ao menu existente chamada "Revisar Estações" (com um ícone apropriado, ex: ClipboardCheck ou ShieldAlert).
+- Ao clicar nesta opção, altere o estado da tela para exibir a sub-página de auditoria (mantendo o header e o layout geral intactos).
+
+2. GRID DE LISTAGEM (ESTILO ELITEMED):
+A tela de listagem de revisões deve conter:
+- Abas de Filtros Rápidos superiores combinando com seu estilo: [Pendentes, Em Análise, Publicadas, Todas].
+- Uma tabela ou lista de cards elegantes exibindo: Título da Estação, Colaborador Criador, Grande Área (Badge Neon) e Pontuação Máxima calculada para o PEP.
+
+3. MODAL / VISÃO EXPANDIDA DE AUDITORIA:
+Ao clicar em uma estação com status 'Pendente', abra um painel de revisão detalhado dividido em duas colunas:
+- Coluna Esquerda (Dados do Caso): Exiba o Briefing da Porta, Roteiro Secreto do Ator, links dos Impressos e os blocos de itens do PEP estruturados.
+- Coluna Direita (Painel do Auditor): Um card contendo uma caixa de texto (textarea) para o `feedback_admin` e as 3 ações definitivas no rodapé:
+  * Botão "Aprovar e Publicar" (Verde Neon) -> Atualiza o status para 'Publicado'.
+  * Botão "Solicitar Ajustes" (Amarelo) -> Exige o feedback e atualiza o status para 'Ajustes_Necessarios'.
+  * Botão "Recusar e Arquivar" (Vermelho) -> Atualiza o status para 'Recusado'.
+
+4. SINCRO COM BANCO:
+- Use os métodos do `supabase` para ler dados das tabelas `stations`, `station_impressos` e `station_pep_items` criadas no arquivo 002_stations.sql, filtrando conforme o status selecionado.
+
+Mantenha o build perfeitamente limpo, sem quebras no TypeScript e respeitando rigorosamente os componentes que já estão desenhados na tela do Admin!
