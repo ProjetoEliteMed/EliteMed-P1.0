@@ -22,6 +22,7 @@ import { RankingsPage } from '@/pages/RankingsPage';
 import { RecuperarSenhaPage } from '@/pages/RecuperarSenhaPage';
 import { NovaSenhaPage } from '@/pages/NovaSenhaPage';
 import { AcessoNegadoPage } from '@/pages/AcessoNegadoPage';
+import { CriarEstacaoPage } from '@/pages/CriarEstacaoPage';
 import { NavBar } from '@/components/NavBar';
 import { BottomPlayer } from '@/components/BottomPlayer';
 import { AuthProvider } from '@/context/AuthContext';
@@ -72,6 +73,13 @@ function Router() {
       </Route>
       <Route path="/rankings">
         <ProtectedRoute><RankingsPage /></ProtectedRoute>
+      </Route>
+
+      {/* ── Rotas restritas a colaboradores e admins ─────────── */}
+      <Route path="/colaborador/criar-estacao">
+        <ProtectedRoute allowedRoles={['colaborador', 'admin']}>
+          <CriarEstacaoPage />
+        </ProtectedRoute>
       </Route>
 
       {/* ── Rota restrita a administradores ──────────────────── */}

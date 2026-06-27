@@ -1,0 +1,35 @@
+Você é um Engenheiro de Frontend Sênior especialista em Tailwind CSS e React de alta performance. Já criamos a estrutura do banco de dados em `002_stations.sql`. Agora, precisamos construir a interface do criador de checklists baseada exatamente nas referências visuais da plataforma.
+
+OBJETIVO:
+Implementar a página do Construtor de Checklists em `/colaborador/criar-estacao` (e reutilizável para o admin) seguindo fielmente a identidade visual de tema escuro com bordas coloridas ativas.
+
+DIRETRIZES DA INTERFACE (Baseada nos arquivos de referência):
+
+1. BARRA SUPERIOR DE CONTEXTO:
+- Exiba no topo o título "Novo checklist" com um botão de ação proeminente "Salvar checklist" no canto direito.
+- Logo abaixo, implemente um seletor de abas estilizado com os modos: ['Edição', 'Visualizar como Médico', 'Visualizar como Paciente']. A aba 'Edição' deve vir ativa por padrão.
+
+2. SEÇÃO DE CLASSIFICAÇÃO:
+- Um card escuro com borda superior em tom azul/ciano contendo os inputs:
+  * Nome do checklist (Input de texto)
+  * Grande área (Select correspondente às áreas do Revalida)
+  * Subárea (Input de texto com placeholder "Ex: Cardiologia")
+
+3. BLOCOS NUMERADOS DO FLUXO:
+O formulário deve seguir em rolagem vertical com seções numeradas em badges redondos azuis:
+- "01 Tarefas": Inputs para 'Cenário de atuação' e 'Descrição do caso' (com os textos de ajuda pequenos abaixo de cada textarea).
+- "02 Exames/Impressos": Área dinâmica para adicionar arquivos e laudos de exames complementares.
+- "03 Roteiro do paciente": Textarea amplo para as instruções secretas do ator simulado ou da IA.
+- Componente "Colar checklist bruto": Um card colapsável opcional (Accordion) para importação de texto.
+
+4. "04 Padrão Esperado de Procedimento (PEP)":
+- Exiba a "Pontuação máxima: X pts" dinâmica e um botão "+ Adicionar bloco" rosa/roxo na extrema direita.
+- Dentro de cada BLOCO (Ex: BLOCO 1), crie o card de item contendo:
+  * Lado esquerdo: Inputs para 'Título da ação esperada' e 'Texto descritivo com mais detalhes...'.
+  * Lado direito: Um sub-card vertical intitulado "Pontuação (prévia)" contendo 3 linhas de inputs horizontais com ícones de status: [✓ Adequado], [⚠ Parcialmente] e [✕ Inadequado], cada um com seu respectivo input numérico de peso à direita.
+
+5. INTEGRAÇÃO COM O SUPABASE:
+- Ao clicar em "Salvar checklist", realize a inserção em cascata (stations -> station_impressos e station_pep_items) utilizando as tabelas do arquivo 002_stations.sql.
+- O status padrão ao ser criado por um colaborador deve ser 'Pendente'. Se for criado por um admin, já pode salvar direto como 'Publicado'.
+
+Crie os componentes de forma limpa, modular e componentizada (separe os cards do PEP para manter o código organizado), garantindo que o build do TypeScript passe de primeira!
